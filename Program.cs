@@ -9,12 +9,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Configurar MVC
 builder.Services.AddControllersWithViews();
 
-// Conexion a SQL Server
-builder.Services.AddDbContext<AppDbContext>(
-    options => options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection")
-    )
-);
+// Registrar el contexto de Entity Framework
+builder.Services.AddDbContext<AppDbContext>();
 
 // Inyeccion de dependencias
 builder.Services.AddScoped<IStudentRepository, StudentRepository>();
@@ -29,13 +25,16 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
 app.UseStaticFiles();
 
 app.UseRouting();
 
 app.UseAuthorization();
 
+// Habilitar rutas de Web API
+app.MapControllers();
+
+// Ruta principal de MVC
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Student}/{action=Index}/{id?}"
