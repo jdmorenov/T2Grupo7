@@ -1,0 +1,106 @@
+﻿@model T2Grupo7.ViewModels.StudentViewModel
+
+@{
+    ViewData["Title"] = "Registrar estudiante";
+    var courses = ViewBag.Courses as List<SelectListItem>
+                  ?? new List<SelectListItem>();
+}
+
+<h2>Registrar estudiante</h2>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        <form asp-action="Create" method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Name" class="form-label">
+                    Nombre del estudiante
+                </label>
+
+                <input asp-for="Name" class="form-control" />
+
+                <span asp-validation-for="Name"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="DateOfBirth" class="form-label">
+                    Fecha de nacimiento
+                </label>
+
+                <input asp-for="DateOfBirth"
+                       type="date"
+                       class="form-control" />
+
+                <span asp-validation-for="DateOfBirth"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Email" class="form-label">
+                    Correo electrónico
+                </label>
+
+                <input asp-for="Email"
+                       type="email"
+                       class="form-control" />
+
+                <span asp-validation-for="Email"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="form-label">
+                    Seleccione los cursos
+                </label>
+
+                @foreach (var course in courses)
+                {
+                    var selected = Model.SelectedCourseIds
+                        .Contains(int.Parse(course.Value!));
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                               type="checkbox"
+                               name="SelectedCourseIds"
+                               value="@course.Value"
+                               id="course_@course.Value"
+                               checked="@selected" />
+
+                        <label class="form-check-label"
+                               for="course_@course.Value">
+                            @course.Text
+                        </label>
+                    </div>
+                }
+
+                <span asp-validation-for="SelectedCourseIds"
+                      class="text-danger"></span>
+            </div>
+
+            <br />
+
+            <button type="submit" class="btn btn-primary">
+                Registrar estudiante
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Regresar
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

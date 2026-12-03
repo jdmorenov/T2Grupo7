@@ -1,0 +1,60 @@
+﻿@model IEnumerable<T2Grupo7.Models.Student>
+
+@{
+    ViewData["Title"] = "Estudiantes";
+}
+
+<h2>Registro de estudiantes</h2>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Mensaje"]
+    </div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">
+        Registrar nuevo estudiante
+    </a>
+</p>
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Fecha de nacimiento</th>
+            <th>Correo electrónico</th>
+            <th>Cursos asignados</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.Id</td>
+
+                <td>@student.Name</td>
+
+                <td>
+                    @student.DateOfBirth.ToString("dd/MM/yyyy")
+                </td>
+
+                <td>@student.Email</td>
+
+                <td>
+                    @foreach (var assignment in student.StudentCourses)
+                    {
+                        <span class="badge bg-primary">
+                            @assignment.Course.Name
+                        </span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>
