@@ -45,12 +45,12 @@ namespace T2Grupo7.Repositories
 
             try
             {
-                // Insertar estudiante
+                // Inserta estudiante
                 await _appDbContext.Students.AddAsync(student);
 
                 await _appDbContext.SaveChangesAsync();
 
-                // Insertar las asignaciones de cursos
+                // Inserta las asignaciones de cursos
                 foreach (var courseId in courseIds)
                 {
                     StudentCourse studentCourse = new StudentCourse();
@@ -64,12 +64,12 @@ namespace T2Grupo7.Repositories
 
                 await _appDbContext.SaveChangesAsync();
 
-                // Confirmar transacción
+                // Confirma transacción
                 await transaction.CommitAsync();
             }
             catch (Exception)
             {
-                // Revertir todos los cambios
+                // Revertir los cambios
                 await transaction.RollbackAsync();
 
                 throw;
